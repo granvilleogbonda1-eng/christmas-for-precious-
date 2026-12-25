@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas, Precious ❤️</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: #d90072;
+            color: white;
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+        }
+        
+        :root {
+            --pink: #d90072;
+            --gold: #f5d18b;
+            --cream: #fff1e7;
+        }
+        
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        /* BACKGROUND VIDEO */
+        
+        .video-background {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            overflow: hidden;
+            background: #b90060;
+        }
+        
+        .video-background video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: videoFlyIn 2.5s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes videoFlyIn {
+            from {
+                opacity: 0;
+                transform: translateX(-100%) scale(1.12);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+        
+        .pink-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: linear-gradient( 135deg, rgba(217, 0, 114, .76), rgba(95, 0, 47, .65));
+        }
+        /* GENERAL */
+        
+        section {
+            min-height: 100vh;
+            padding: 100px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 850px;
+            width: 100%;
+            margin: auto;
+        }
+        
+        .gold {
+            color: var(--gold);
+        }
+        
+        .eyebrow {
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+        /* HERO */
+        
+        .hero h1 {
+            font-size: clamp(42px, 9vw, 90px);
+            font-weight: 400;
+            font-style: italic;
+            color: white;
+            animation: fadeUp 1.5s ease forwards;
+        }
+        
+        .hero h2 {
+            font-size: clamp(35px, 7vw, 65px);
+            color: var(--gold);
+            margin: 12px 0 25px;
+            font-weight: 400;
+            animation: fadeUp 2s ease forwards;
+        }
+        
+        .hero p {
+            font-size: 24px;
+            letter-spacing: 2px;
+        }
+        
+        .line {
+            width: 100px;
+            height: 1px;
+            background: var(--gold);
+            margin: 30px auto;
+        }
+        
+        .button {
+            display: inline-block;
+            padding: 15px 35px;
+            border: 1px solid var(--gold);
+            color: white;
+            background: rgba(255, 255, 255, .08);
+            text-decoration: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 19px;
+            letter-spacing: 2px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: .4s;
+        }
+        
+        .button:hover {
+            background: var(--gold);
+            color: #7b1246;
+            transform: translateY(-5px);
+        }
+        /* LETTER */
+        
+        .letter-section {
+            background: rgba(112, 0, 55, .55);
+        }
+        
+        .letter-card {
+            padding: 55px 35px;
+            border: 1px solid rgba(245, 209, 139, .7);
+            background: rgba(255, 255, 255, .08);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            box-shadow: 0 15px 60px rgba(0, 0, 0, .2);
+        }
+        
+        .letter-card h2 {
+            font-size: clamp(35px, 6vw, 55px);
+            font-weight: 400;
+            color: var(--gold);
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+        
+        .letter-card p {
+            font-size: 23px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+        
+        .signature {
+            color: var(--gold);
+            font-size: 29px;
+            font-style: italic;
+            margin-top: 35px;
+        }
+        /* GIFT */
+        
+        .gift-section {
+            background: rgba(180, 0, 83, .45);
+        }
+        
+        .gift {
+            font-size: 100px;
+            cursor: pointer;
+            display: inline-block;
+            animation: bounce 2s infinite;
+            transition: .4s;
+        }
+        
+        .gift:hover {
+            transform: scale(1.2);
+        }
+        
+        @keyframes bounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        
+        .gift-message {
+            display: none;
+            margin-top: 30px;
+            font-size: 26px;
+            color: var(--gold);
+            font-style: italic;
+            animation: fadeUp 1s ease;
+        }
+        /* FINAL VIDEO */
+        
+        .final-section {
+            background: linear-gradient( rgba(100, 0, 50, .75), rgba(160, 0, 75, .85));
+        }
+        
+        .final-section h2 {
+            font-size: clamp(35px, 7vw, 65px);
+            color: var(--gold);
+            font-style: italic;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+        
+        .final-video-box {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 10px;
+            border: 2px solid var(--gold);
+            border-radius: 25px;
+            background: rgba(255, 255, 255, .1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+            opacity: 0;
+            transform: translateY(100px);
+            transition: 1.3s ease;
+        }
+        
+        .final-video-box.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .final-video-box video {
+            width: 100%;
+            display: block;
+            border-radius: 17px;
+            max-height: 75vh;
+            background: #200014;
+        }
+        
+        .final-caption {
+            font-size: 23px;
+            margin-top: 25px;
+            color: var(--cream);
+        }
+        /* ANIMATIONS */
+        
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* FLOATING HEARTS */
+        
+        .heart {
+            position: fixed;
+            bottom: -30px;
+            font-size: 20px;
+            color: #ffd1e5;
+            opacity: .65;
+            pointer-events: none;
+            z-index: 5;
+            animation: floatHeart 9s linear forwards;
+        }
+        
+        @keyframes floatHeart {
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        /* FOOTER */
+        
+        footer {
+            padding: 35px 15px;
+            text-align: center;
+            background: #78003d;
+            color: var(--gold);
+            font-size: 18px;
+        }
+        
+        @media(max-width:600px) {
+            section {
+                padding: 75px 18px;
+            }
+            .letter-card {
+                padding: 35px 20px;
+            }
+            .letter-card p {
+                font-size: 20px;
+            }
+            .final-video-box {
+                padding: 6px;
+            }
+        }
+        
+        @media(prefers-reduced-motion:reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- FIRST VIDEO: ANIMATED BACKGROUND -->
+
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+        <source src="first-background.mp4" type="video/mp4">
+    </video>
+    </div>
+
+    <div class="pink-overlay"></div>
+
+    <!-- WELCOME -->
+
+    <section class="hero">
+        <div class="container">
+
+            <p class="eyebrow gold">A Christmas surprise</p>
+
+            <h1>Merry Christmas</h1>
+
+            <h2>Precious ❤️</h2>
+
+            <div class="line"></div>
+
+            <p>A little gift, made with you in mind.</p>
+
+            <br><br>
+
+            <a href="#letter" class="button">
+            Open Your Surprise ✨
+        </a>
+
+        </div>
+    </section>
+
+    <!-- CHRISTMAS LETTER -->
+
+    <section class="letter-section" id="letter">
+
+        <div class="container">
+
+            <div class="letter-card">
+
+                <p class="eyebrow gold">A message from my heart</p>
+
+                <h2>Dear Precious,</h2>
+
+                <p>
+                    I may not have a fortune to give you this Christmas. I may not have expensive presents or everything money can buy, but I have something sincere to offer you — my heart.
+                </p>
+
+                <p>
+                    I wish I could wrap up happiness, fill a box with beautiful memories and place a thousand reasons to smile beneath your Christmas tree.
+                </p>
+
+                <p>
+                    But until I can do all that, I hope these little words remind you that someone genuinely wishes you happiness, peace and beautiful moments.
+                </p>
+
+                <p>
+                    May your Christmas be filled with beautiful surprises, endless laughter and everything that makes you happy.
+                </p>
+
+                <div class="signature">
+                    Merry Christmas, Precious ❤️
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CHRISTMAS GIFT -->
+
+    <section class="gift-section">
+
+        <div class="container">
+
+            <p class="eyebrow gold">Something special for you</p>
+
+            <h2 style="font-size:45px;font-weight:400;">
+                A Little Christmas Gift
+            </h2>
+
+            <p style="font-size:22px;margin:25px 0;">
+                There's a little surprise waiting for you.
+            </p>
+
+            <div class="gift" onclick="openGift()">
+                🎁
+            </div>
+
+            <div class="gift-message" id="giftMessage">
+                You deserve all the beautiful things this world has to offer. ❤️
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SECOND VIDEO: FINAL SURPRISE -->
+
+    <section class="final-section" id="final">
+
+        <div class="container">
+
+            <p class="eyebrow gold">One last surprise</p>
+
+            <h2>Something Just For You</h2>
+
+            <p style="font-size:22px;">
+                Before you leave, I saved one more special moment.
+            </p>
+
+            <div class="final-video-box" id="finalVideoBox">
+
+                <video id="finalVideo" controls playsinline preload="metadata">
+
+                <source src="final-surprise.mp4" type="video/mp4">
+
+                Your browser does not support this video.
+            </video>
+
+            </div>
+
+            <p class="final-caption">
+                Thank you for being part of this little Christmas surprise.
+                <br> Merry Christmas, Precious. 💗
+            </p>
+
+        </div>
+
+    </section>
+
+    <footer>
+        Made with sincerity ❤️
+        <br><br> A Christmas surprise for Precious.
+    </footer>
+
+    <script>
+        /* GIFT INTERACTION */
+
+        function openGift() {
+
+            const message = document.getElementById("giftMessage");
+
+            message.style.display = "block";
+
+        }
+
+        /* FLOATING HEARTS */
+
+        function createHeart() {
+
+            const heart = document.createElement("div");
+
+            heart.className = "heart";
+
+            heart.innerHTML = Math.random() > 0.5 ? "♥" : "♡";
+
+            heart.style.left = Math.random() * 100 + "vw";
+
+            heart.style.animationDuration =
+                (6 + Math.random() * 5) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 11000);
+
+        }
+
+        setInterval(createHeart, 650);
+
+        /* FINAL VIDEO FLY-IN ON SCROLL */
+
+        const finalVideoBox = document.getElementById("finalVideoBox");
+
+        const observer = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    finalVideoBox.classList.add("show");
+
+                    observer.unobserve(finalVideoBox);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.2
+        });
+
+        observer.observe(finalVideoBox);
+    </script>
+
+</body>
+
+</html>
